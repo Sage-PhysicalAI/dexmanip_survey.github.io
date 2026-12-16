@@ -429,7 +429,7 @@ h3 { font: 700 clamp(21px, 2vw, 26px)/1.2 var(--mono); letter-spacing: -.02em; c
 .oq-item p { margin-top: 8px; font-size: 15px; }
 
 /* cite + footer */
-.bib { position: relative; margin-top: 22px; padding: 48px 22px 20px; font: 500 13.5px/1.6 var(--mono); white-space: pre; overflow-x: auto; }
+.bib { position: relative; margin-top: 22px; padding: 48px 22px 20px; font: 500 13.5px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .copy { position: absolute; top: 12px; right: 12px; border: 1.5px solid var(--edge); background: var(--bg2); padding: 5px 10px; font: 700 12px/1 var(--mono); }
 .copy:hover { background: var(--hi); color: #111; }
 footer { margin-top: clamp(72px, 10vw, 120px); padding: 34px 0 44px; border-top: 1.5px solid var(--edge); font: 500 13px/1.6 var(--mono); color: var(--muted); }
@@ -1139,13 +1139,15 @@ details.more[open] .s-c { display: inline; }
 <section class="sec" id="cite">
   <div class="wrap">
     <h3 class="rv">Citation</h3>
-    <pre class="card bib rv" id="bib"><button class="copy" type="button" id="copyBtn">Copy</button>@article{hierdex2026,
-  title   = {Hierarchical Policy Learning for Dexterous
-             Manipulation: Status and Future},
-  author  = {{Shanghai AI Laboratory}},
-  journal = {arXiv preprint arXiv:2612.24999},
-  year    = {2026}
-}</pre>
+    <pre class="card bib rv" id="bib"><button class="copy" type="button" id="copyBtn">Copy</button><span id="bibText">@misc{zhou2026hierarchicalpolicylearningdexterous,
+      title={Hierarchical Policy Learning for Dexterous Manipulation: Status and Future},
+      author={Yunsong Zhou and Kailin Li and Xiaosong Jia and Xuekun Jiang and Hangxu Liu and Chaojian Shi and Kaipeng Fang and Jinchuan Shi and Kaifeng Zhang and Yunzhe Pan and Guanqi He and Xinyu Chen and Letian Wang and Jianyu Chen and Lixin Xu and Hongyang Li and Dong Wang and Lue Fan and Lixin Yang and Hongzi Zhu and Minyi Guo and Cewu Lu and Junchi Yan and Yugang Jiang and Zhaoxiang Zhang and Bin Zhao and Weinan Zhang},
+      year={2026},
+      eprint={2612.24999},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2612.24999},
+}</span></pre>
   </div>
 </section>
 
@@ -1465,7 +1467,7 @@ details.more[open] .s-c { display: inline; }
 
   /* ---------------------------------------------------------------- copy bibtex */
   $('#copyBtn').addEventListener('click', function () {
-    var txt = $('#bib').textContent.replace(/^Copy/, '');
+    var txt = $('#bibText').textContent;
     var b = this; function ok() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }
     if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, function () {});
   });
